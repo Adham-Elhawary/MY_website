@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adham Elhawary — AI & Machine Learning Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#030712;
+    --bg2:#0f172a;
+    --bg3:#1e293b;
+    --card:#0b1120;
+    --card2:#1e293b;
+    --accent:#38bdf8;
+    --accent2:#818cf8;
+    --accent3:#c084fc;
+    --text:#f8fafc;
+    --text2:#94a3b8;
+    --text3:#64748b;
+    --border:#1e293b;
+    --border2:#334155;
+    --font-head:'Syne',sans-serif;
+    --font-body:'Outfit',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+    --radius:16px;
+    --radius-lg:24px;
+    scroll-behavior:smooth;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+  ::selection{background:var(--accent);color:#000}
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:6px}
+
+  /* ─── ANIMATED BACKGROUND ─── */
+  .bg-elements {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+    animation: float 20s infinite ease-in-out;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: var(--accent);
+    top: -200px; left: -100px;
+  }
+  .orb-2 {
+    width: 500px; height: 500px;
+    background: var(--accent2);
+    bottom: -100px; right: -100px;
+    animation-delay: -5s;
+  }
+  .orb-3 {
+    width: 400px; height: 400px;
+    background: var(--accent3);
+    top: 40%; left: 60%;
+    animation-delay: -10s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+  }
+
+  /* ─── NAV ─── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s cubic-bezier(0.4, 0, 0.2, 1);backdrop-filter:blur(0)}
+  nav.scrolled{background:rgba(3, 7, 18, 0.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.05);padding:1rem 2.5rem;box-shadow: 0 4px 30px rgba(0,0,0,0.1)}
+  .nav-logo{font-family:var(--font-head);font-size:1.4rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:-.02em; display:flex; align-items:center; gap: 0.2rem;}
+  .nav-logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{color:var(--text2);text-decoration:none;font-size:.9rem;font-weight:500;letter-spacing:.02em;transition:color .3s;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:2px;background:linear-gradient(90deg, var(--accent), var(--accent2));transition:width .3s ease}
+  .nav-links a:hover, .nav-links a.active{color:var(--text)}
+  .nav-links a:hover::after, .nav-links a.active::after{width:100%}
+  .nav-cta{background:linear-gradient(135deg, var(--accent), var(--accent2));color:#fff;padding:.6rem 1.5rem;border-radius:40px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .3s;box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2)}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow: 0 8px 25px rgba(56, 189, 248, 0.4)}
+  
+  .hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{display:block;width:28px;height:2px;background:var(--text);transition:.3s;border-radius:2px}
+
+  /* ─── HERO ─── */
+  #home{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:80px}
+  .hero-content{max-width:1200px;margin:0 auto;padding:0 2.5rem;display:grid;grid-template-columns:1.2fr 0.8fr;gap:4rem;align-items:center;width:100%}
+  
+  .hero-label{display:inline-flex;align-items:center;gap:.75rem;background:rgba(56, 189, 248, 0.1);border:1px solid rgba(56, 189, 248, 0.2);color:var(--accent);padding:.4rem 1.2rem;border-radius:40px;font-size:.85rem;font-weight:600;letter-spacing:.05em;margin-bottom:1.5rem;animation:fadeUp .8s ease both}
+  .hero-label .ping { position:relative; width:8px; height:8px; background:var(--accent); border-radius:50%; }
+  .hero-label .ping::after { content:''; position:absolute; inset:-4px; border-radius:50%; background:var(--accent); animation:ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; z-index:-1; opacity:0.5;}
+  @keyframes ping { 75%, 100% { transform: scale(2.5); opacity: 0; } }
+
+  .hero-title{font-family:var(--font-head);font-size:clamp(3rem, 5.5vw, 4.5rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;animation:fadeUp .8s .1s ease both; margin-bottom:1rem;}
+  .hero-title span.gradient-text { background: linear-gradient(to right, var(--accent), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  
+  .hero-subtitle{color:var(--text2);font-size:1.15rem;line-height:1.8;margin:0 0 2.5rem;max-width:540px;animation:fadeUp .8s .2s ease both}
+  
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s .3s ease both}
+  .btn-primary{background:var(--text);color:var(--bg);padding:1rem 2.5rem;border-radius:40px;font-weight:700;text-decoration:none;font-size:1rem;transition:all .3s;display:inline-flex;align-items:center;gap:.5rem}
+  .btn-primary:hover{background:var(--accent);transform:translateY(-3px);box-shadow:0 10px 30px rgba(56, 189, 248, 0.3)}
+  .btn-secondary{background:rgba(255,255,255,0.03);backdrop-filter:blur(10px);color:var(--text);padding:1rem 2.5rem;border-radius:40px;font-weight:600;text-decoration:none;font-size:1rem;transition:all .3s;border:1px solid rgba(255,255,255,0.1);display:inline-flex;align-items:center;gap:.5rem}
+  .btn-secondary:hover{border-color:var(--accent);background:rgba(56, 189, 248, 0.05);transform:translateY(-3px)}
+  
+  .hero-visual{animation:fadeUp .8s .2s ease both;position:relative; perspective: 1000px;}
+  .terminal-card{background:rgba(11, 17, 32, 0.7);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-lg);padding:2rem;position:relative;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0, 0, 0, 0.5); transform: rotateY(-5deg) rotateX(5deg); transition: transform 0.5s ease;}
+  .terminal-card:hover { transform: rotateY(0) rotateX(0); }
+  .terminal-header{display:flex;align-items:center;gap:.5rem;margin-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:1rem;}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .dot.r{background:#ff5f56}.dot.y{background:#ffbd2e}.dot.g{background:#27c93f}
+  .terminal-title{font-family:var(--font-mono);font-size:.8rem;color:var(--text3);margin-left:auto;}
+  
+  .code-block{font-family:var(--font-mono);font-size:.85rem;line-height:1.8;color:var(--text2)}
+  .kw{color:#c678dd}.fn{color:#61afef}.st{color:#98c379}.cm{color:#5c6370;font-style:italic}.num{color:#d19a66}.op{color:#56b6c2}
+  
+  .typewriter-line { overflow: hidden; white-space: nowrap; border-right: 2px solid var(--accent); animation: typing 3s steps(40, end), blink-caret .75s step-end infinite; }
+  @keyframes typing { from { width: 0 } to { width: 100% } }
+  @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--accent); } }
+
+  /* ─── SECTIONS COMMON ─── */
+  section{padding:8rem 2.5rem; position: relative;}
+  .container{max-width:1200px;margin:0 auto}
+  .section-tag{display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--font-mono);font-size:.8rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem;}
+  .section-tag::before { content:''; width: 20px; height: 1px; background: var(--accent); }
+  .section-title{font-family:var(--font-head);font-size:clamp(2.5rem,4vw,3.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:1.5rem}
+  .section-desc{color:var(--text2);font-size:1.1rem;max-width:600px;line-height:1.8}
+  .section-header{margin-bottom:5rem}
+
+  /* ─── ABOUT / EXPERIENCE ─── */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+  .text-content p{color:var(--text2);line-height:1.9;margin-bottom:1.5rem;font-size:1.05rem}
+  .text-content strong{color:var(--text);font-weight:600}
+  
+  .timeline { position:relative; padding-left: 2rem; }
+  .timeline::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--border); }
+  .timeline-item { position:relative; padding-bottom:3rem; }
+  .timeline-item:last-child { padding-bottom:0; }
+  .timeline-dot { position:absolute; left:-2.4rem; top:0.3rem; width:14px; height:14px; border-radius:50%; background:var(--bg); border:2px solid var(--accent); box-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
+  .timeline-date { font-family:var(--font-mono); font-size:.85rem; color:var(--accent); margin-bottom:.5rem; display:block; }
+  .timeline-title { font-family:var(--font-head); font-size:1.3rem; font-weight:700; color:var(--text); margin-bottom:.3rem; }
+  .timeline-org { font-size:1rem; color:var(--text2); font-weight:500; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem; }
+  .timeline-desc { color:var(--text3); font-size:.95rem; line-height:1.7; }
+
+  /* ─── SKILLS ─── */
+  .skills-container { margin-top: 3rem; }
+  .skill-group { margin-bottom: 2.5rem; }
+  .skill-group h4 { font-family:var(--font-mono); font-size:0.85rem; color:var(--text); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1rem; border-bottom:1px solid var(--border); padding-bottom:0.5rem;}
+  .skills-tags { display:flex; flex-wrap:wrap; gap:0.6rem; }
+  .skill-tag { 
+    background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); 
+    padding:0.5rem 1rem; border-radius:8px; font-size:0.9rem; color:var(--text2);
+    transition: all 0.3s ease;
+  }
+  .skill-tag:hover { background:rgba(56, 189, 248, 0.1); border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(350px, 1fr));gap:2rem}
+  .project-card{
+    background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);
+    border-radius:var(--radius-lg);padding:2.5rem;transition:all .4s cubic-bezier(0.4, 0, 0.2, 1);
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+    backdrop-filter: blur(10px);
+  }
+  .project-card::before {
+    content:''; position:absolute; top:0; left:0; width:100%; height:100%;
+    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.06), transparent 40%);
+    opacity: 0; transition: opacity 0.3s; z-index: 0; pointer-events:none;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-card:hover{border-color:rgba(56, 189, 248, 0.3);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
+  
+  .project-content { position:relative; z-index: 1; flex:1; display:flex; flex-direction:column;}
+  .project-type { font-family:var(--font-mono); font-size:.8rem; color:var(--accent2); margin-bottom:1rem; display:block; letter-spacing:0.05em;}
+  .project-title{font-family:var(--font-head);font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:1rem;line-height:1.3}
+  .project-desc{color:var(--text2);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem; flex:1;}
+  
+  .project-highlights { margin-bottom:2rem; list-style:none; padding:0;}
+  .project-highlights li { position:relative; padding-left:1.5rem; margin-bottom:0.8rem; font-size:0.9rem; color:var(--text3);}
+  .project-highlights li::before { content:'▹'; position:absolute; left:0; color:var(--accent); font-size:1.1rem; top:-2px;}
+  
+  .project-tech{display:flex;flex-wrap:wrap;gap:.5rem; margin-bottom: 1.5rem;}
+  .tech-pill{font-family:var(--font-mono);font-size:.75rem;color:var(--text2);background:rgba(0,0,0,0.3);padding:.3rem .8rem;border-radius:20px;border:1px solid rgba(255,255,255,0.05)}
+  
+  .project-links { display:flex; gap:1rem; align-items:center; }
+  .icon-link { display:flex; align-items:center; gap:0.5rem; color:var(--text); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s;}
+  .icon-link:hover { color:var(--accent); }
+  .icon-link svg { width:20px; height:20px; fill:currentColor; }
+
+  /* ─── CONTACT ─── */
+  .contact-wrapper {
+    background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);
+    border-radius: var(--radius-lg); padding: 4rem; text-align:center;
+    position: relative; overflow: hidden;
+  }
+  .contact-wrapper::before {
+    content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width: 60%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .contact-title { font-family:var(--font-head); font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+  .contact-text { color: var(--text2); font-size: 1.1rem; max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.8; }
+  .contact-actions { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  
+  /* ─── FOOTER ─── */
+  footer{border-top:1px solid rgba(255,255,255,0.05);padding:3rem 2.5rem; text-align:center;}
+  .socials { display:flex; justify-content:center; gap:1.5rem; margin-bottom:2rem; }
+  .social-icon { color:var(--text2); transition:all 0.3s; }
+  .social-icon:hover { color:var(--accent); transform:translateY(-3px); }
+  .social-icon svg { width:24px; height:24px; fill:currentColor; }
+  .footer-text { color:var(--text3); font-size:0.9rem; font-family:var(--font-mono); }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.16, 1, 0.3, 1);}
+  .reveal.active{opacity:1;transform:translateY(0)}
+  .stagger-1 { transition-delay: 0.1s; }
+  .stagger-2 { transition-delay: 0.2s; }
+  .stagger-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:992px){
+    .hero-content{grid-template-columns:1fr;text-align:center; gap: 3rem;}
+    .hero-label { margin-inline: auto; }
+    .hero-subtitle { margin-inline: auto; }
+    .hero-btns { justify-content: center; }
+    .about-grid{grid-template-columns:1fr; gap:4rem;}
+  }
+  @media(max-width:768px){
+    .nav-links, .nav-cta{display:none}
+    .hamburger{display:flex}
+    section{padding:5rem 1.5rem}
+    .hero-title{font-size:2.5rem;}
+    .contact-wrapper { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-elements">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+</div>
+
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Adham<span>.</span>AI</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Connect</a>
+</nav>
+
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-label">
+        <span class="ping"></span> Available for New Opportunities
+      </div>
+      <h1 class="hero-title">
+        Adham Elhawary <br>
+        <span class="gradient-text">AI & ML Engineer</span>
+      </h1>
+      <p class="hero-subtitle">
+        Building production-grade Natural Language Processing systems, LLM security frameworks, and applied machine learning architectures in Python.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-secondary">Contact Me</a>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+          <div class="terminal-title">bash — AI_Agent</div>
+        </div>
+        <div class="code-block">
+          <div class="typewriter-line"><span class="kw">import</span> torch</div>
+          <div><span class="kw">from</span> transformers <span class="kw">import</span> AutoModelForSequenceClassification</div>
+          <br>
+          <div><span class="cm"># Initializing AI Engineer Profile...</span></div>
+          <div><span class="fn">profile</span> <span class="op">=</span> {</div>
+          <div>&nbsp;&nbsp;<span class="st">"name"</span>: <span class="st">"Adham Bassem Kamal Elhawary"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="st">"focus"</span>: [<span class="st">"NLP"</span>, <span class="st">"LLM Security"</span>, <span class="st">"Applied ML"</span>],</div>
+          <div>&nbsp;&nbsp;<span class="st">"languages"</span>: [<span class="st">"Python"</span>, <span class="st">"SQL"</span>, <span class="st">"C#"</span>],</div>
+          <div>&nbsp;&nbsp;<span class="st">"status"</span>: <span class="st">"Ready to build"</span></div>
+          <div>}</div>
+          <br>
+          <div><span class="op">>>></span> <span class="fn">System.deploy</span>(profile)</div>
+          <div style="color:var(--accent)">[+] Deployment successful. 100% accuracy.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">01. Background</div>
+      <h2 class="section-title">Bridging Theory & Production</h2>
+      <p class="section-desc">Transforming complex algorithmic theory into robust, scalable, and impactful AI applications.</p>
+    </div>
+    
+    <div class="about-grid">
+      <div class="text-content reveal stagger-1">
+        <p>I am an <strong>AI & Machine Learning Engineer</strong> with full-lifecycle experience—from data curation and EDA to model development, evaluation, and deployment. I specialize in building production-grade solutions, particularly in <strong>Natural Language Processing (NLP)</strong> and <strong>LLM Security</strong> for low-resource languages like dialectal Arabic.</p>
+        <p>Currently completing my BSc in Computer Science & Artificial Intelligence at Helwan University, I have consistently applied academic rigor to real-world problems. Whether architecting multi-layered prompt injection defenses or automating heavy ML data pipelines, my goal is to design systems that are both highly accurate and resilient.</p>
+        
+        <div class="skills-container">
+          <div class="skill-group">
+            <h4>Machine Learning & AI</h4>
+            <div class="skills-tags">
+              <span class="skill-tag">Deep Learning</span>
+              <span class="skill-tag">NLP</span>
+              <span class="skill-tag">LLM Security</span>
+              <span class="skill-tag">Computer Vision</span>
+              <span class="skill-tag">Generative AI</span>
+              <span class="skill-tag">Transformers</span>
+              <span class="skill-tag">Hugging Face</span>
+              <span class="skill-tag">HMMs</span>
+            </div>
+          </div>
+          
+          <div class="skill-group">
+            <h4>Data Science & Engineering</h4>
+            <div class="skills-tags">
+              <span class="skill-tag">Feature Engineering</span>
+              <span class="skill-tag">EDA</span>
+              <span class="skill-tag">Statistical Modeling</span>
+              <span class="skill-tag">Model Deployment</span>
+              <span class="skill-tag">Pandas</span>
+              <span class="skill-tag">NumPy</span>
+              <span class="skill-tag">Scikit-learn</span>
+            </div>
+          </div>
+          
+          <div class="skill-group">
+            <h4>Frameworks & Tools</h4>
+            <div class="skills-tags">
+              <span class="skill-tag">Python (Advanced)</span>
+              <span class="skill-tag">FastAPI</span>
+              <span class="skill-tag">SQL Server</span>
+              <span class="skill-tag">Git / CI-CD</span>
+              <span class="skill-tag">NLTK / spaCy</span>
+              <span class="skill-tag">LibROSA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="experience-content reveal stagger-2">
+        <h3 style="font-family:var(--font-head); font-size:1.8rem; margin-bottom:2rem; color:var(--text);">Education & Certifications</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2022 — 2026</span>
+            <h4 class="timeline-title">BSc. Computer Science & AI</h4>
+            <div class="timeline-org">Helwan University</div>
+            <p class="timeline-desc">Graduating with a Very Good overall grade. Specialized in advanced machine learning, data structures, and AI systems architecture.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2025</span>
+            <h4 class="timeline-title">AI & Machine Learning</h4>
+            <div class="timeline-org">Sprints x Microsoft</div>
+            <p class="timeline-desc">Intensive program covering end-to-end ML workflows and cloud-native AI deployment strategies.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2024</span>
+            <h4 class="timeline-title">AI & Machine Learning</h4>
+            <div class="timeline-org">Orange Digital Center Egypt</div>
+            <p class="timeline-desc">Completed with 94% grade. Focused on supervised learning, deep learning fundamentals, and practical model evaluation.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <span class="timeline-date">2025</span>
+            <h4 class="timeline-title">Generative AI Explained</h4>
+            <div class="timeline-org">NVIDIA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">02. Experience</div>
+      <h2 class="section-title">Where I've Worked</h2>
+    </div>
+    
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <span class="timeline-date">Aug 2026 — Present</span>
+        <h4 class="timeline-title">Data Science Instructor</h4>
+        <div class="timeline-org">Netpoint Software Solutions</div>
+        <ul class="project-highlights" style="margin-top:1rem;">
+          <li>Design and deliver hands-on Data Science and Machine Learning training programs covering Python, supervised/unsupervised learning, and feature engineering.</li>
+          <li>Mentor students and junior practitioners on end-to-end ML pipelines and production best practices.</li>
+          <li>Simplify complex technical concepts for diverse audiences, guiding project-based learning.</li>
+        </ul>
+      </div>
+      
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <span class="timeline-date">Aug 2024 — Sep 2024</span>
+        <h4 class="timeline-title">AI & Machine Learning Intern</h4>
+        <div class="timeline-org">Orange Digital Center Egypt</div>
+        <ul class="project-highlights" style="margin-top:1rem;">
+          <li>Applied data preprocessing, feature engineering, and model evaluation techniques on real-world datasets.</li>
+          <li>Collaborated in a structured environment focused on production-oriented AI practices (Python, Scikit-learn, TensorFlow).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">03. Portfolio</div>
+      <h2 class="section-title">Selected Projects</h2>
+      <p class="section-desc">Showcasing end-to-end implementations of complex algorithms, NLP pipelines, and security frameworks.</p>
+    </div>
+    
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card reveal" onmousemove="handleHover(event, this)">
+        <div class="project-content">
+          <span class="project-type">Graduation Project • 2025-2026</span>
+          <h3 class="project-title">ArabGuard – LLM Prompt Injection Defense</h3>
+          <p class="project-desc">Open-source, production-ready SDK and CTF platform protecting LLMs against prompt injection and jailbreaks, specialized for Egyptian Colloquial Arabic.</p>
+          <ul class="project-highlights">
+            <li>Architected an 11-stage text normalization pipeline.</li>
+            <li>MARBERT-based semantic classifier achieving 92.0% F1-score.</li>
+            <li>Curated ArabGuard-v1 dataset (2,321 adversarial samples).</li>
+          </ul>
+          <div class="project-tech">
+            <span class="tech-pill">Transformers</span>
+            <span class="tech-pill">Hugging Face</span>
+            <span class="tech-pill">FastAPI</span>
+            <span class="tech-pill">Flutter</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Adham-Elhawary" class="icon-link" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 2 -->
+      <div class="project-card reveal stagger-1" onmousemove="handleHover(event, this)">
+        <div class="project-content">
+          <span class="project-type">Academic / Personal • 2025</span>
+          <h3 class="project-title">End-to-End NLP & Translation Pipeline</h3>
+          <p class="project-desc">A comprehensive text analysis and machine translation system focusing on sentiment extraction and English-Arabic conversion.</p>
+          <ul class="project-highlights">
+            <li>Achieved >92% accuracy in sentiment classification.</li>
+            <li>Built English–Arabic translation using MarianMT.</li>
+            <li>Incorporated BLEU, MAE, and MSE evaluation metrics.</li>
+          </ul>
+          <div class="project-tech">
+            <span class="tech-pill">spaCy</span>
+            <span class="tech-pill">NLTK</span>
+            <span class="tech-pill">MarianMT</span>
+            <span class="tech-pill">Scikit-learn</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Adham-Elhawary" class="icon-link" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card reveal" onmousemove="handleHover(event, this)">
+        <div class="project-content">
+          <span class="project-type">Advanced ML Course • 2024-2025</span>
+          <h3 class="project-title">Hybrid Rec. System & Evolutionary Models</h3>
+          <p class="project-desc">A dual-focus project combining massive-scale recommendation engines with advanced evolutionary optimization algorithms.</p>
+          <ul class="project-highlights">
+            <li>Combined content-based and collaborative filtering (KNN & SVD) on MovieLens 20M.</li>
+            <li>Designed Genetic Algorithm (GA) and PSO hybrid models.</li>
+            <li>Reduced compute time by 30% via vectorization.</li>
+          </ul>
+          <div class="project-tech">
+            <span class="tech-pill">NumPy</span>
+            <span class="tech-pill">Pandas</span>
+            <span class="tech-pill">Genetic Algorithms</span>
+            <span class="tech-pill">PSO</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Adham-Elhawary" class="icon-link" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 4 -->
+      <div class="project-card reveal stagger-1" onmousemove="handleHover(event, this)">
+        <div class="project-content">
+          <span class="project-type">Applied AI • 2024</span>
+          <h3 class="project-title">HMM Speech Recognition & ML Audio</h3>
+          <p class="project-desc">Probabilistic sequence modeling for speech recognition, coupled with automated audio data engineering pipelines.</p>
+          <ul class="project-highlights">
+            <li>Implemented core Hidden Markov Model algorithms from scratch.</li>
+            <li>Automated batch audio extraction with LibROSA, saving 15 hrs/month.</li>
+            <li>Modeled sequence likelihoods for isolated-word recognition.</li>
+          </ul>
+          <div class="project-tech">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">LibROSA</span>
+            <span class="tech-pill">HMMs</span>
+            <span class="tech-pill">Statistical Modeling</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/Adham-Elhawary" class="icon-link" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrapper reveal">
+      <h2 class="contact-title">Let's Build the Future</h2>
+      <p class="contact-text">I am always open to discussing new projects, technical challenges, and opportunities in the AI & ML space. Let's connect and build systems that matter.</p>
+      
+      <div class="contact-actions">
+        <a href="mailto:adhambassem1000000@gmail.com" class="btn-primary">Email Me</a>
+        <a href="https://linkedin.com/in/adham-elhawary-26944a2b3" target="_blank" class="btn-secondary">LinkedIn</a>
+        <a href="https://github.com/Adham-Elhawary" target="_blank" class="btn-secondary">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="socials">
+    <a href="mailto:adhambassem1000000@gmail.com" class="social-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </a>
+    <a href="https://linkedin.com/in/adham-elhawary-26944a2b3" target="_blank" class="social-icon">
+      <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+    </a>
+    <a href="https://github.com/Adham-Elhawary" target="_blank" class="social-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+    </a>
+  </div>
+  <p class="footer-text">© 2025 Adham Elhawary. AI & Machine Learning Engineer.</p>
+</footer>
+
+<script>
+// Scroll Reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+// Nav Scroll Effect
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// Card Hover Glow Effect
+function handleHover(e, card) {
+  const rect = card.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  card.style.setProperty('--mouse-x', `${x}px`);
+  card.style.setProperty('--mouse-y', `${y}px`);
+}
+
+// Active Nav Link
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const sectionTop = section.offsetTop;
+    const sectionHeight = section.clientHeight;
+    if (scrollY >= (sectionTop - 200)) {
+      current = section.getAttribute('id');
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === `#${current}`) {
+      link.classList.add('active');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
